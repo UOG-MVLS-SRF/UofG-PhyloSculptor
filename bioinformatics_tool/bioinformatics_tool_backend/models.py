@@ -29,7 +29,7 @@ class Execution(models.Model):
     run_virulence=models.BooleanField(default=False)
     # Optional: carry out plasmid reconstruction
     run_plasmids=models.BooleanField(default=False)
-    #Allows choosing different types of job (PhyloTree, Orthologue Finder)
+    #Allows choosing different types of job (PhyloSculptor, Orthologue Finder)
     job_type= models.CharField(null=True,blank=True,default=None)
     
     class Meta:

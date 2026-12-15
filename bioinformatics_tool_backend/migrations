@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('bioinformatics_tool_backend', '0005_rename_outgroup_genome_finishedexecution_ohrbid_outgroup_genome_and_more'),
+        ('bioinformatics_tool_backend', '0005_rename_outgroup_genome_finishedexecution_pipeline-development_outgroup_genome_and_more'),
     ]
 
     operations = [

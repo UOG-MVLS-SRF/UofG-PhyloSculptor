@@ -55,7 +55,7 @@ class ApiService {
     session_id,
     virulence = false,
     plasmids=false,
-    run_type = "phylotree",
+    run_type = "phylosculptor",
     database_genomes = [],
     database_ref_genome = [],
     database_outgroup_genome = [],

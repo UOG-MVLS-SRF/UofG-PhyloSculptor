@@ -14,12 +14,12 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='finishedexecution',
             name='outgroup_genome',
-            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_ohrbid_outgroup_upload_path),
+            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_pipeline-development_outgroup_upload_path),
         ),
         migrations.AddField(
             model_name='finishedexecution',
             name='reference_genome',
-            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_ohrbid_reference_upload_path),
+            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_pipeline-development_reference_upload_path),
         ),
         migrations.AddField(
             model_name='finishedexecution',
@@ -29,12 +29,12 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='pendingexecution',
             name='outgroup_genome',
-            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_ohrbid_outgroup_upload_path),
+            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_pipeline-development_outgroup_upload_path),
         ),
         migrations.AddField(
             model_name='pendingexecution',
             name='reference_genome',
-            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_ohrbid_reference_upload_path),
+            field=models.FileField(null=True, upload_to=bioinformatics_tool_backend.model_support_funcs.create_pipeline-development_reference_upload_path),
         ),
         migrations.AddField(
             model_name='pendingexecution',

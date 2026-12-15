@@ -15,7 +15,7 @@
 	
 #6. Once we have a .phy file, we can generate a tree using phyml. This generates a whole bunch of files, but the important one is saved to the output folder (it's the one needed for R plots).
 	
-#7. Once that's done, we can then run the R script and generate a plot. This will be made in the output folder, alongside other data files used in the R script - including the list of gene carriage for the strains, a list of the genes of interest, a list of the genomes used, a list of the genomes that were added to the template folder (and removed), and the Newick format file which contains the tree information. I've since separated the tree making step from the visualisation of the plot, so they will need to be run separately - PhyloPlots.sh should be run after the PhyloTree.sh (and can even be run straight after through the parameters).
+#7. Once that's done, we can then run the R script and generate a plot. This will be made in the output folder, alongside other data files used in the R script - including the list of gene carriage for the strains, a list of the genes of interest, a list of the genomes used, a list of the genomes that were added to the template folder (and removed), and the Newick format file which contains the tree information. I've since separated the tree making step from the visualisation of the plot, so they will need to be run separately - PhyloPlots.sh should be run after the PhyloSculptor.sh (and can even be run straight after through the parameters).
 
 #### START OF THE SCRIPT ####
 #Here we begin timing to see how long processes are taking.
@@ -128,7 +128,7 @@ rename_genes=${rename_genes:-"no"}					#Indication of whether user wishes to ren
 phylogenes=${phylogenes:-"no"}						#Indication of whether the user used PhyloGenes beforehand or not
 genes_oi=${genes_oi:-"no"}						#Indication of whether the user will have genes of interest in file or not
 genomes_oi=${genomes_oi:-"no"}						#Indication of whether the user will have genomes of interest or not
-sample_sheet=${sample_sheet:-"no"}					#Indication of whether the user has a sample sheet pre-PhyloTree.
+sample_sheet=${sample_sheet:-"no"}					#Indication of whether the user has a sample sheet pre-PhyloSculptor.
 run_phyloplot=${run_phyloplot:-"no"}					#Indication of whether the user is needing to run visualisation straight after.
 viral_strains=${viral_strains:-"no"}					#Indication of whether the user is running an analysis with viral strains 
 make_tree=${make_tree:-"yes"}						#Indication of whether the user wants to generate a tree or just run the carriage genes step
@@ -431,6 +431,23 @@ echo "##### Making sample sheet #####"
 python3 py/Sample_Sheet_Generation.py $working_directory $grouping $genomes_oi $rename_genomes $plots
 cp sample_sheet.txt $plots/sample_sheet.txt
 cat sample_sheet.txt
+
+# Generate JSON/CSV without changing existing R figures
+if [ "$genes_oi" == "yes" ]; then
+
+    echo "##### Generating gene-carriage data #####"
+
+    if [ "$genomes_oi" == "yes" ]; then
+        conda run -n pipeline-development python "$working_directory/py/gene_carriage_heatmap.py" \
+            "$plots" \
+            --no-images \
+            --heatmap-genomes "$plots/genomesAdded.txt" || exit 1
+    else
+        conda run -n pipeline-development python "$working_directory/py/gene_carriage_heatmap.py" \
+            "$plots" \
+            --no-images || exit 1
+    fi
+fi
 
 #Check if they need to run visualisation right after or are going to do it later.
 if [ $run_phyloplot == "yes" ]

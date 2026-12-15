@@ -42,7 +42,7 @@ class HomePage extends React.Component {
     virulence: false,
     confirmation: false,
     is_open_email: false,
-    activeTab: "phylotree", //contriols which homepage tab is active
+    activeTab: "phylosculptor", //contriols which homepage tab is active
     display_names: {
       genome_tree: {},
       gene_tree: {},
@@ -399,7 +399,7 @@ class HomePage extends React.Component {
   }
 
   //Deals with switching between tabs for run types
-  //Currently we host: PhyloTree, Discover Orthologues
+  //Currently we host: PhyloSculptor, Discover Orthologues
   handleTabChange = async tab => {
     const id = ReactSession.get("session_id");
 
@@ -586,7 +586,7 @@ class HomePage extends React.Component {
     if (uploadsInProgress) {
       error = "Some files are still uploading - please wait for all uploads to finish before starting the run.";
     } else switch (this.state.activeTab) {
-      case "phylotree":
+      case "phylosculptor":
         if (!hasGenomes) {
           error = "Please provide more than one genome before starting the run.";
         } else if (
@@ -1112,13 +1112,13 @@ class HomePage extends React.Component {
 
             <button
               className={
-                this.state.activeTab === "phylotree"
+                this.state.activeTab === "phylosculptor"
                   ? "tab_button active_tab"
                   : "tab_button"
               }
-              onClick={() => this.handleTabChange("phylotree")}
+              onClick={() => this.handleTabChange("phylosculptor")}
             >
-              PhyloTree
+              PhyloSculptor
             </button>
             
             <button
@@ -1135,7 +1135,7 @@ class HomePage extends React.Component {
 
           <div className="tab_info">
 
-            {this.state.activeTab === "phylotree" && (
+            {this.state.activeTab === "phylosculptor" && (
               <span>
                 Build a phylogenetic tree from uploaded genomes, based on a supplied list of orthologous or reference genes.
               </span>
@@ -1149,7 +1149,7 @@ class HomePage extends React.Component {
           </div>
         </div>
 
-        {this.state.activeTab === "phylotree" && (
+        {this.state.activeTab === "phylosculptor" && (
           tabLayout(
 
             <>

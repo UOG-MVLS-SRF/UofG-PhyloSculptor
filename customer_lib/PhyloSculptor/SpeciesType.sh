@@ -93,7 +93,7 @@ cd $working_directory
 ######################################################################
 first_genome=$(head -1 $plots/listGenomes.txt)
 echo "===== Auto-detecting species from: $first_genome ====="
-detected_scheme=$(conda run -n ohrbid mlst --quiet "$genomesForTree/${first_genome}.fasta" 2>/dev/null | awk '{print $2}')
+detected_scheme=$(conda run -n pipeline-development mlst --quiet "$genomesForTree/${first_genome}.fasta" 2>/dev/null | awk '{print $2}')
 echo "Detected MLST scheme: $detected_scheme"
 
 ###################################
@@ -108,7 +108,7 @@ if [[ "$detected_scheme" == saureus* ]]; then
 
     for x in `cat $plots/listGenomes.txt`
     do
-        mlst_line=$(conda run -n ohrbid mlst --quiet --scheme saureus "$genomesForTree/$x.fasta" 2>/dev/null)
+        mlst_line=$(conda run -n pipeline-development mlst --quiet --scheme saureus "$genomesForTree/$x.fasta" 2>/dev/null)
         st=$(echo "$mlst_line" | awk '{print $3}')
         # Extract the 7 allele numbers (columns 4-10), stripping any parenthetical novel markers
         a1=$(echo "$mlst_line" | awk '{print $4}'  | sed 's/[^0-9]//g')
@@ -173,7 +173,7 @@ else
 
     for x in `cat $plots/listGenomes.txt`
     do
-        st=$(conda run -n ohrbid mlst --quiet "$genomesForTree/$x.fasta" 2>/dev/null | awk '{print $3}')
+        st=$(conda run -n pipeline-development mlst --quiet "$genomesForTree/$x.fasta" 2>/dev/null | awk '{print $3}')
         if [ "$st" == "-" ] || [ -z "$st" ]; then
             st="NT"
         else

@@ -33,8 +33,8 @@ def decide_genomes_oi(detect:dict):
     # gene_interest is the genomes-of-interest upload field
     return detect["gene_interest"]
 
-#populates phylotree functions
-def phylotree_commands(obj:PendingExecution):
+#populates phylosculptor functions
+def phylosculptor_commands(obj:PendingExecution):
     print("THIS IS A PHYLOTREE JOB")
     if obj.data_tree:
         commands="bash PhyloPlot.sh"
@@ -71,6 +71,6 @@ def commands_generator(obj:PendingExecution)->list:
     if job_type == "orthologues":
         tasks = orthologue_commands(obj)
     else:
-        tasks = phylotree_commands(obj)
+        tasks = phylosculptor_commands(obj)
 
     return tasks

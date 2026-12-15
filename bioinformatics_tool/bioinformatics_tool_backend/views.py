@@ -201,7 +201,7 @@ def upload_email(request):
         target_exec.save()
 
         send_mail(
-            subject="PhyloTree - Confirmation",
+            subject="PhyloSculptor - Confirmation",
             message = render_to_string('bioinformatics_tool/email_confirmation_template.html', {
                             'session_id': session_id
                         }),
@@ -306,11 +306,11 @@ def submit_exec(request):
         genomes.update(tag=None)
 
         ref_genomes.update(
-            tag="ohrbid_ref_genome"
+            tag="pipeline-development_ref_genome"
         )
 
         outgroup_genomes.update(
-            tag="ohrbid_outgroup_genome"
+            tag="pipeline-development_outgroup_genome"
         )
 
         # All selected preloaded genomes belong to the execution M2M

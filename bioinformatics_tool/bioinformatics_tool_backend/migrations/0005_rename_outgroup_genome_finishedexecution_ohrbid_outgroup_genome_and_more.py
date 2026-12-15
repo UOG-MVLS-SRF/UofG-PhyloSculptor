@@ -13,21 +13,21 @@ class Migration(migrations.Migration):
         migrations.RenameField(
             model_name='finishedexecution',
             old_name='outgroup_genome',
-            new_name='ohrbid_outgroup_genome',
+            new_name='pipeline-development_outgroup_genome',
         ),
         migrations.RenameField(
             model_name='finishedexecution',
             old_name='reference_genome',
-            new_name='ohrbid_ref_genome',
+            new_name='pipeline-development_ref_genome',
         ),
         migrations.RenameField(
             model_name='pendingexecution',
             old_name='outgroup_genome',
-            new_name='ohrbid_outgroup_genome',
+            new_name='pipeline-development_outgroup_genome',
         ),
         migrations.RenameField(
             model_name='pendingexecution',
             old_name='reference_genome',
-            new_name='ohrbid_ref_genome',
+            new_name='pipeline-development_ref_genome',
         ),
     ]

@@ -24,6 +24,8 @@ parser.add_argument("CarriageGenePath")
 parser.add_argument("GenomeInterestPath")
 parser.add_argument("genes_oi", nargs="?", type=none_or_string, default=None)
 parser.add_argument("genomes_oi", nargs="?", type=none_or_string, default=None)
+parser.add_argument("reference_genome", nargs="?", type=none_or_string, default=None)
+parser.add_argument("outgroup_genome", nargs="?", type=none_or_string, default=None)
 
 args = parser.parse_args()
 
@@ -33,6 +35,8 @@ CarriageGenePath = args.CarriageGenePath
 GenomeInterestPath = args.GenomeInterestPath
 genes_oi = args.genes_oi
 genomes_oi = args.genomes_oi
+ReferenceGenomePath = args.reference_genome
+OutgroupGenomePath = args.outgroup_genome
 
 #Function for determining whether a file is FASTA format or not
 def is_fasta(filename):
@@ -75,5 +79,25 @@ if [genes_oi == "yes"]:
             if (is_fasta(filepath) == False):
                 sys.exit("Template Genes are not in FASTA format: see " + file)
     print("Input: Template Genes are in FASTA format")
+
+if ReferenceGenomePath:
+    for file in os.listdir(ReferenceGenomePath):
+        if (file != "Template_pipeline-development_References"):
+            filepath = ReferenceGenomePath +"/" + file 
+            #print(filepath)
+            if (is_fasta(filepath) == False):
+                sys.exit("Reference Genomes are not in FASTA format: see " + file)
+    
+    print("Input: Reference Genomes are in FASTA format")
+
+if OutgroupGenomePath:
+    for file in os.listdir(OutgroupGenomePath):
+        if (file != "Template_pipeline-development_Outgroups"):
+            filepath = OutgroupGenomePath +"/" + file 
+            #print(filepath)
+            if (is_fasta(filepath) == False):
+                sys.exit("Outgroup Genomes are not in FASTA format: see " + file)
+    
+    print("Input: Outgroup Genomes are in FASTA format")
 
 # In[ ]:

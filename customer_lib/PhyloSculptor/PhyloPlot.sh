@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#Here's where the R script is ran, the parameters are gathered after running PhyloTree regardless of visualisation being run or not
+#Here's where the R script is ran, the parameters are gathered after running PhyloSculptor regardless of visualisation being run or not
 start=$SECONDS
 
 plots=`awk '{print $1}' r_script_parameters.txt`

@@ -15,7 +15,7 @@ WORKDIR /app
 
 # Install system dependencies (excluding r-base and r-base-dev)
 #RUN git clone -b branch something
-#RUN git clone https://github.com/samandmac/PhyloTree.git /app/tempDir && \
+#RUN git clone https://github.com/samandmac/PhyloSculptor.git /app/tempDir && \
 #    find /app/tempDir -mindepth 1 -maxdepth 1 -exec mv -t /app/ {} + && \
 #    rm -rf /app/tempDir
 #RUN git checkout Updates
@@ -82,7 +82,7 @@ RUN conda tos accept \
       --channel https://repo.anaconda.com/pkgs/r
 
 #Create environments
-RUN conda env create --solver libmamba -f /app/Env/environments/ohrbid.yml
+RUN conda env create --solver libmamba -f /app/Env/environments/pipeline-development.yml
 
 RUN conda env create --solver libmamba -f /app/Env/environments/gubbins.yml
 
@@ -98,7 +98,7 @@ ENV PATH=/opt/any2fasta:$PATH
 
 # Pre-compute the S. aureus ST → clonal complex lookup table from allele profiles.
 RUN mkdir /app/mlst_lookups
-RUN python3 /app/py/build_cc_table.py /opt/conda/envs/ohrbid/db/pubmlst/saureus/saureus.txt /app/mlst_lookups/saureus_cc.tsv
+RUN python3 /app/py/build_cc_table.py /opt/conda/envs/pipeline-development/db/pubmlst/saureus/saureus.txt /app/mlst_lookups/saureus_cc.tsv
 
 # ----------------------------
 # raxml-ng installation

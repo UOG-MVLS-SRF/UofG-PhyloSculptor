@@ -1,0 +1,7 @@
+15 December 2026 - V0.5 (Results Update 2)
+Heatmap structure (.json) added to outputs
+Alternative ontologies added to database genome browser
+Interactive Heatmap added
+Interactive Tree + Gene Carriage added
+Results added to the navigation bar
+Carriage gene files properly added to the "Uploaded Files" table

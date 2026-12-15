@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#This is the script were we get the genes to make the template of the phylogeny tree. This was given as genesOI.txt - keep the file this way to make PhyloTree work.
+#This is the script were we get the genes to make the template of the phylogeny tree. This was given as genesOI.txt - keep the file this way to make PhyloSculptor work.
 
 for arg in "$@"; do #This just sets it so that you can use the double --xxxx and it will convert those to -x.
   shift
@@ -232,7 +232,7 @@ if [ $mac == "no" ]; then
 	#it assumed EVERY header carries a [gene=...] tag. In practice most NCBI CDS entries only
 	#have a [locus_tag=...] (e.g. only 219 of 2767 S. aureus NCTC 8325 CDS have gene=), so those
 	#headers were left intact and then had a second '>' prepended - producing ">>lcl|..." and a
-	#malformed file that PhyloBuild rejected ("Genes of interest not in FASTA format").
+	#malformed file that PhyloSculptor rejected ("Genes of interest not in FASTA format").
 	#Fall back gene= -> locus_tag= -> first token, and leave sequence lines untouched.
 	awk '/^>/ {
 		if (match($0, /\[gene=[^]]+\]/)) { name = substr($0, RSTART+6, RLENGTH-7) }

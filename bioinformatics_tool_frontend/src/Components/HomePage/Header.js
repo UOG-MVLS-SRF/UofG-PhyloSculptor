@@ -12,7 +12,7 @@ class Header extends React.Component {
         <div className="row">
             <div align="left" className="block_title">
             <Link to="/">
-              PhyloTree
+              PhyloSculptor
             </Link>
             </div>
             <div align="right" className="block_logo">

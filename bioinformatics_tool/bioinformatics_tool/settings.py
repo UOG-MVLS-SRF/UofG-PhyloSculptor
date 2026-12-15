@@ -168,7 +168,7 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 # it read e.g. "PhyloBuild <le.spathis@gmail.com>". A true @gla.ac.uk sender needs the
 # university SMTP relay (set EMAIL_HOST/USER accordingly + DEFAULT_FROM_EMAIL).
 EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "PhyloBuild")
-_from_addr = EMAIL_HOST_USER or "no-reply@phylotree.srf.gla.ac.uk"
+_from_addr = EMAIL_HOST_USER or "no-reply@phylosculptor.srf.gla.ac.uk"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL") or f"{EMAIL_FROM_NAME} <{_from_addr}>"
 
 #Max file size for uploads
@@ -182,8 +182,8 @@ ALLOWED_TAGS = {
     "carriage_gene",
     "data_tree",
     "reference_genes",
-    "ohrbid_ref_genome",
-    "ohrbid_outgroup_genome",
+    "pipeline-development_ref_genome",
+    "pipeline-development_outgroup_genome",
 }
 
 ALLOWED_EXTENSIONS = {
@@ -193,8 +193,8 @@ ALLOWED_EXTENSIONS = {
     "carriage_gene": {".txt"},
     "data_tree": {".nwk", ".tree", ".txt"},
     "reference_genes": {".txt"},
-    "ohrbid_ref_genome": {".fa", ".fasta", ".fna"},
-    "ohrbid_outgroup_genome": {".fa", ".fasta", ".fna"},
+    "pipeline-development_ref_genome": {".fa", ".fasta", ".fna"},
+    "pipeline-development_outgroup_genome": {".fa", ".fasta", ".fna"},
 }
 
 STORED_EXTENSIONS = {
@@ -204,8 +204,8 @@ STORED_EXTENSIONS = {
     "carriage_gene": ".txt",
     "data_tree": ".txt",
     "reference_genes": ".txt",
-    "ohrbid_ref_genome": ".fasta",
-    "ohrbid_outgroup_genome": ".fasta",
+    "pipeline-development_ref_genome": ".fasta",
+    "pipeline-development_outgroup_genome": ".fasta",
 }
 
 # result files we serve inline, and the content type to serve them with

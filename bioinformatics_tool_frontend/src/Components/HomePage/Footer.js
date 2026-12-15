@@ -20,7 +20,7 @@ class Footer extends React.Component {
           </div>
           <div className="block">
             <div className="footer_text">
-              <h3>PhyloTree</h3>
+              <h3>PhyloSculptor</h3>
               <p>Bioinformatics Visualisation Tool</p>
               <p>Contact us</p>
             </div>

@@ -122,10 +122,21 @@
 	opacity: 0.9;
 }
 
-.tree-colour-accordion, .tree-highlight-accordion,.tree-clade-accordion, .tree-rename-accordion{
+.tree-colour-accordion, 
+.tree-highlight-accordion,
+.tree-clade-accordion, 
+.tree-rename-accordion,
+.tree-node-accordion,
+.tree-label-accordion{
 	margin-top: 18px;
 	padding-top: 12px;
 	border-top: 1px solid #ccc;
+}
+
+.tree-download-accordion{
+	margin-bottom: 18px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #ccc;
 }
 
 .tree-colour-toggle {
@@ -140,6 +151,28 @@
 	font-size: 12pt;
 	font-weight: 600;
 	cursor: pointer;
+}
+
+.tree-sub-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 8px 0;
+	border: none;
+	background: none;
+	font-family: 'Swis721 BT', sans-serif;
+	font-size: 12pt;
+	font-weight: 600;
+	cursor: pointer;
+	margin-left:2%;
+	border-top: 1px solid #ccc;
+}
+
+.tree-internal-node-options, .tree-external-node-options{
+	margin-left:2%;
+	padding:2%;
+	margin-bottom:5px;
 }
 
 .tree-colour-options {

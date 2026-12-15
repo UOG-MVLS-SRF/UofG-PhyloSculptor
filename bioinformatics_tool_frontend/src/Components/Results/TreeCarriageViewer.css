@@ -1,0 +1,600 @@
+.tree-carriage-viewer {
+    width: 100%;
+    min-width: 0;
+}
+
+.tree-carriage-viewer h3 {
+    margin: 0 0 10px;
+}
+
+.tree-carriage-summary {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: #555;
+}
+
+.tree-carriage-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 18px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
+
+.tree-carriage-plot-shell {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.tree-carriage-plot {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    max-height: 78vh;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.tree-carriage-plot svg {
+    display: block;
+    width: min(100%, calc(78vh - 2px));
+    min-width: 0;
+    height: auto;
+    max-height: calc(78vh - 2px);
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.tree-carriage-plot svg:active {
+    cursor: grabbing;
+}
+
+.tree-carriage-plot svg:focus-visible {
+    outline: 2px solid #4c7bd9;
+    outline-offset: -2px;
+}
+
+.tree-carriage-plot-horizontal {
+    display: block;
+    overflow: auto;
+}
+
+.tree-carriage-plot-horizontal svg {
+    width: 100%;
+    min-width: 900px;
+    max-width: none;
+    max-height: none;
+}
+
+.tree-carriage-zoom-controls {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tree-carriage-zoom-controls button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 4px 7px;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.tree-carriage-zoom-controls button:hover {
+    background: #eef2f7;
+}
+
+.tree-carriage-zoom-controls input[type="range"] {
+    width: 100px;
+    min-width: 60px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.tree-carriage-zoom-controls button.tree-carriage-zoom-reset {
+    width: auto;
+    padding: 4px 10px;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.tree-carriage-labels text {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.tree-carriage-branches .tree-carriage-tip-guide {
+    fill: none;
+    stroke: #999999;
+    stroke-width: 0.8;
+    stroke-dasharray: 3 3;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.tree-carriage-tip {
+    cursor: pointer;
+}
+
+.tree-carriage-tip circle {
+    fill: #ffffff;
+    stroke: #333333;
+    stroke-width: 1.5;
+}
+
+.tree-carriage-tip text {
+    cursor: pointer;
+}
+
+.tree-carriage-tip-selected circle {
+    fill: #b42318;
+    stroke: #b42318;
+    stroke-width: 2;
+}
+
+.tree-carriage-tip-selected text {
+    fill: #b42318;
+    font-weight: 700;
+}
+
+.tree-carriage-tip:focus-visible {
+    outline: none;
+}
+
+.tree-carriage-tip:focus-visible circle {
+    stroke: #b42318;
+    stroke-width: 3;
+}
+
+.tree-carriage-tip circle.tree-carriage-tip-hitbox {
+    fill: transparent;
+    stroke: none;
+    stroke-width: 0;
+    pointer-events: all;
+}
+
+.tree-carriage-tip circle.tree-carriage-selected-outline {
+    fill: none;
+    stroke: #b42318;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.tree-carriage-tip circle.tree-carriage-persistent-outline {
+    fill: none;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.tree-carriage-rings path {
+    cursor: default;
+}
+
+.tree-carriage-rings path:hover {
+    stroke: #111111;
+    stroke-width: 1.5;
+}
+
+.tree-carriage-rings path.tree-carriage-segment {
+    cursor: pointer;
+    transition: opacity 120ms ease;
+}
+
+.tree-carriage-rings path.tree-carriage-segment-dimmed {
+    opacity: 0.22;
+}
+
+.tree-carriage-rings path.tree-carriage-segment-highlighted {
+    stroke: #333333;
+    stroke-width: 1;
+}
+
+.tree-carriage-rings path.tree-carriage-segment-active {
+    stroke: #111111;
+    stroke-width: 2.5;
+}
+
+.tree-carriage-rings path.tree-carriage-segment:hover {
+    opacity: 1;
+    stroke: #111111;
+    stroke-width: 1.5;
+}
+
+.tree-carriage-rings path.tree-carriage-segment-active:hover {
+    stroke-width: 2.5;
+}
+
+.tree-carriage-rings path.tree-carriage-segment:focus-visible {
+    outline: none;
+    stroke: #111111;
+    stroke-width: 2.5;
+}
+
+.tree-carriage-plot-horizontal .tree-carriage-segment {
+    cursor: pointer;
+}
+
+.tree-carriage-plot-horizontal .tree-carriage-segment-dimmed {
+    opacity: 0.2;
+}
+
+.tree-carriage-plot-horizontal .tree-carriage-segment-active {
+    stroke: #b42318;
+    stroke-width: 2;
+}
+
+.tree-carriage-plot-horizontal .tree-carriage-segment-highlighted {
+    opacity: 1;
+}
+
+.tree-carriage-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-bottom: 15px;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.tree-carriage-selection strong {
+    color: #333333;
+}
+
+.tree-carriage-key-reset,
+.tree-carriage-selection button {
+    border: 1px solid #5B4D94;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #5B4D94;
+    font-family: 'Swis721 BT', sans-serif;
+    font-size: 10pt;
+    cursor: pointer;
+}
+
+.tree-carriage-selection button {
+    margin-left: auto;
+    padding: 6px 12px;
+}
+
+.tree-carriage-key-reset:hover:not(:disabled),
+.tree-carriage-selection button:hover {
+    background-color: #f3f1f9;
+}
+
+.tree-carriage-key {
+    width: 250px;
+    max-height: 78vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #d5d5d5;
+    border-radius: 5px;
+}
+
+.tree-carriage-key h4 {
+    margin: 0 0 15px;
+    font-size: 15px;
+}
+
+.tree-carriage-settings-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dddddd;
+}
+
+#tree-carriage-export-tab {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.tree-carriage-settings-tab {
+    min-width: 0;
+    padding: 9px 5px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    background: #f7f7f7;
+    color: #555555;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tree-carriage-settings-tab:hover {
+    background: #eeeeee;
+}
+
+.tree-carriage-settings-tab.active {
+    border: 1px solid #5B4D94;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #5B4D94;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tree-carriage-key-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tree-carriage-key-heading h4 {
+    margin: 0;
+}
+
+.tree-carriage-key-item,
+.tree-carriage-key-absence {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+}
+
+.tree-carriage-key-item {
+    min-width: 0;
+    margin-bottom: 10px;
+}
+
+.tree-carriage-key-item > span:last-child {
+    overflow-wrap: anywhere;
+}
+
+.tree-carriage-key-absence {
+    margin-bottom: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+}
+
+.tree-carriage-swatch {
+    display: block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    border-radius: 2px;
+}
+
+.tree-carriage-key-reset {
+    padding: 6px 10px;
+}
+
+.tree-carriage-key-reset:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tree-carriage-key-search {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tree-carriage-key input.tree-carriage-gene-search {
+    display: block;
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.tree-carriage-key-count {
+    margin: 0 0 15px;
+    color: #666;
+    font-size: 12px;
+}
+
+.tree-carriage-no-genes {
+    margin: 12px 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.tree-carriage-key input.tree-carriage-colour-input {
+    display: block;
+    flex: 0 0 24px;
+    width: 24px;
+    min-width: 24px;
+    max-width: 24px;
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #999;
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.tree-carriage-key input.tree-carriage-colour-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.tree-carriage-key input.tree-carriage-colour-input::-webkit-color-swatch {
+    border: none;
+    border-radius: 1px;
+}
+
+.tree-carriage-key input.tree-carriage-colour-input::-moz-color-swatch {
+    border: none;
+    border-radius: 1px;
+}
+
+.tree-carriage-tree-settings h4 {
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.tree-carriage-tree-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.tree-carriage-tree-setting > span {
+    min-width: 0;
+}
+
+.tree-carriage-key .tree-carriage-tree-setting input[type="number"] {
+    width: 65px;
+    min-width: 65px;
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    box-sizing: border-box;
+    padding: 4px 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.tree-carriage-key .tree-carriage-tree-setting input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    min-height: 14px;
+    max-height: 14px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.tree-carriage-accordion-panel {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.tree-carriage-accordion-panel > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.tree-carriage-scaling-warning {
+    margin: 10px 0;
+    padding: 9px 11px;
+    border: 1px solid #e6c77b;
+    border-radius: 4px;
+    background: #fff8e6;
+    color: #765a1d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tree-carriage-export-settings {
+    width: 100%;
+    min-width: 0;
+}
+
+.tree-carriage-export-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 14px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tree-carriage-export-scale select {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background: #ffffff;
+    font-size: 13px;
+}
+
+.tree-carriage-export-note {
+    margin-top: 15px;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tree-carriage-export-error {
+    color: #b42318;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .tree-carriage-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tree-carriage-key {
+        width: 100%;
+        max-height: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .tree-carriage-zoom-controls {
+        gap: 4px;
+        padding: 5px;
+    }
+
+    .tree-carriage-zoom-controls input[type="range"] {
+        width: 65px;
+    }
+
+    .tree-carriage-zoom-controls button.tree-carriage-zoom-reset {
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+}

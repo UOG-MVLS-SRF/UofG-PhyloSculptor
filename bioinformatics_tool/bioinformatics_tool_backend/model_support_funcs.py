@@ -27,8 +27,8 @@ def create_reference_genes_upload_path(instance, filename):
     # Reference strain gene set for PhyloGenes (auto orthologue detection)
     return create_path(instance, 'reference_genes', filename)
 
-def create_ohrbid_reference_upload_path(instance, filename):
-    return create_path(instance, 'ohrbid_ref_genome', filename)
+def create_pipeline-development_reference_upload_path(instance, filename):
+    return create_path(instance, 'pipeline-development_ref_genome', filename)
 
-def create_ohrbid_outgroup_upload_path(instance, filename):
-    return create_path(instance, 'ohrbid_outgroup_genome', filename)
+def create_pipeline-development_outgroup_upload_path(instance, filename):
+    return create_path(instance, 'pipeline-development_outgroup_genome', filename)

@@ -1273,7 +1273,7 @@ class HomePage extends React.Component {
 
                   <HelpIcon
                   text="Upload the complete gene set of a reference strain (nucleotide FASTA
-                  of all its genes) - PhyloBuild keeps the genes shared across all your
+                  of all its genes) - PhyloSculptor keeps the genes shared across all your
                   genomes as the orthologues. From NCBI: find the reference genome, then
                   Send to > Gene Features > FASTA Nucleotide > Create File. Any filename works, as long as it is correct .fasta format."
                   />

@@ -2,7 +2,7 @@
 DJANGO_SECRET=<CANNOT DISPLAY>
 
 #Allowed hosts for the Django server
-DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0,phylotree.srf.gla.ac.uk
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0,phylosculptor.srf.gla.ac.uk
 
 #Whether to run Django in DEBIG mode - don't do this for a Production server!
 DEBUG=False
@@ -11,23 +11,23 @@ DEBUG=False
 CORS_ORIGIN_WHITELIST=http://localhost:3000 http://127.0.0.1:3000 http://0.0.0.0:3000 http://server_ip:3000
 
 #The desired name of the PostgresDB database
-POSTGRES_DB=phylotree
+POSTGRES_DB=phylosculptor
 
 #The Desired username for PostgresDB
-POSTGRES_USER=phylotree_user
+POSTGRES_USER=phylosculptor_user
 
 #The Desired username for PostgresDB
 POSTGRES_PASSWORD=<CANNOT DISPLAY>
 
 #Email address to use for PostgresDB admin account
-PGADMIN_DEFAULT_EMAIL=phylotree_user@admin.com
+PGADMIN_DEFAULT_EMAIL=phylosculptor_user@admin.com
 
 #The Desired password for PostgresDB
 PGADMIN_DEFAULT_PASSWORD=<CANNOT DISPLAY>
 
 #API endpoint for internal commands
 #This should be <your server>/api
-REACT_APP_API_ENDPOINT=phylotree.srf.gla.ac.uk/api
+REACT_APP_API_ENDPOINT=phylosculptor.srf.gla.ac.uk/api
 
 #Settings for sending emails on job start/completion
 #This must use an email account with TLS/SMTP enabled
@@ -44,9 +44,9 @@ DOCKERNAME=<YOUR DOCKER USERNAME>
 DOCKERPASS=<CANNOT DISPLAY>
 
 #Desired Docker container names
-MAINNAME=phylotree_main
-FRONTENDNAME=phylotree_frontend
-CUSTOMERLIBNAME=phylotree_customerlib
+MAINNAME=phylosculptor_main
+FRONTENDNAME=phylosculptor_frontend
+CUSTOMERLIBNAME=phylosculptor_customerlib
 VERSION=V?.?
 
 #NGINX config files

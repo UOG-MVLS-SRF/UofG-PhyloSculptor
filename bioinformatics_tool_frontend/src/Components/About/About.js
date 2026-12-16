@@ -11,11 +11,11 @@ class About extends React.Component {
         <>
         <Header/>
         <div className="container_about">
-            <h1 className="about_heading">About PhyloBuild</h1>
+            <h1 className="about_heading">About PhyloSculptor</h1>
             <div className="about_text">
-            PhyloBuild is a web tool for building phylogenetic trees from bacterial genomes
+            PhyloSculptor is a web tool for building phylogenetic trees from bacterial genomes
             and visualising gene carriage across them. You upload a set of genomes and a few
-            marker genes (orthologues); PhyloBuild finds those genes in each genome, aligns
+            marker genes (orthologues); PhyloSculptor finds those genes in each genome, aligns
             them, and builds a phylogenetic tree showing how the strains relate to one another.<br/>
             <br/>
             You can also screen the same genomes for genes of interest - for example

@@ -18,14 +18,14 @@ ANNOUNCEMENT="$2"
 
 case "$TARGET" in
 	production)
-		PROJECT="phylobuild-2026"
-		COMPOSE_FILE="/home/PhyloBuild/PhyloBuild-2026/docker-compose-server.yml"
-		ENV_FILE="/home/PhyloBuild/PhyloBuild-2026/.env.server"
+		PROJECT="phylosculptor-2026"
+		COMPOSE_FILE="/home/PhyloSculptor/PhyloSculptor-2026/docker-compose-server.yml"
+		ENV_FILE="/home/PhyloSculptor/PhyloSculptor-2026/.env.server"
 		;;
 	devserver)
 		PROJECT="devserver"
-		COMPOSE_FILE="/home/PhyloBuild/dev/PhyloBuild-2026/docker-compose-devserver.yml"
-		ENV_FILE="/home/PhyloBuild/dev/PhyloBuild-2026/.env.server"
+		COMPOSE_FILE="/home/PhyloSculptor/dev/PhyloSculptor-2026/docker-compose-devserver.yml"
+		ENV_FILE="/home/PhyloSculptor/dev/PhyloSculptor-2026/.env.server"
 		;;
 	*)
 		echo "Error: target must be 'production' or 'devserver'"

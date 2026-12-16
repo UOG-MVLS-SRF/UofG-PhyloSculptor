@@ -19,7 +19,7 @@ WORKDIR /app
 #    find /app/tempDir -mindepth 1 -maxdepth 1 -exec mv -t /app/ {} + && \
 #    rm -rf /app/tempDir
 #RUN git checkout Updates
-COPY ./customer_lib/PhyloBuild/ /app/
+COPY ./customer_lib/PhyloSculptor/ /app/
 RUN rm -rf /app/Tree_Genes/ && mkdir /app/Tree_Genes/
 RUN rm -rf /app/Carriage_Genes/ && mkdir /app/Carriage_Genes/
 RUN rm -rf /app/Tree_Genomes/ && mkdir /app/Tree_Genomes/

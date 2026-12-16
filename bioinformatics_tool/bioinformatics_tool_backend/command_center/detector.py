@@ -39,22 +39,22 @@ def phylosculptor_commands(obj:PendingExecution):
     if obj.data_tree:
         commands="bash PhyloPlot.sh"
         return [commands]
-    PhyloBuild= "bash PhyloBuild.sh"
+    PhyloSculptor= "bash PhyloSculptor.sh"
     PhyloPlot = "bash PhyloPlot.sh"
     tasks=[]
     detection=detect_files(obj=obj)
     if decide_Group(tasks=tasks, detect=detection):
-        PhyloBuild += " --phylogroup yes"
+        PhyloSculptor += " --phylogroup yes"
     #Taken out - we're not running Orthologue Discovery as part of the main pipeline 
     # if decide_Genes(tasks=tasks, detect=detection):
-    #     PhyloBuild+= " --phylogenes yes"
+    #     PhyloSculptor+= " --phylogenes yes"
     if decide_carriage(detect=detection):
-        PhyloBuild+= " --genes_oi yes"
+        PhyloSculptor+= " --genes_oi yes"
     if decide_genomes_oi(detect=detection):
-        PhyloBuild+= " --genomes_oi yes"
+        PhyloSculptor+= " --genomes_oi yes"
     if getattr(obj, "run_virulence", False):
-        PhyloBuild+= " --virulence yes"
-    tasks.append(PhyloBuild)
+        PhyloSculptor+= " --virulence yes"
+    tasks.append(PhyloSculptor)
     tasks.append(PhyloPlot)
 
     return tasks

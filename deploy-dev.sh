@@ -1,5 +1,5 @@
 #!/bin/bash
-# PhyloBuild deploy / boot script for the Glasgow VM.
+# PhyloSculptor deploy / boot script for the Glasgow VM.
 # Runs the production stack from the pre-built images shipped from the laptop
 # (loads phylo_images.tar.gz if present) and works around the two recurring startup
 # quirks (leftover custom_lib container, and web starting before db).
@@ -46,5 +46,5 @@ $COMPOSE exec -T frontend nginx -s reload
 
 echo "[deploy] current state:"
 $COMPOSE ps
-echo "[deploy] done. Visit http://phylotree.srf.gla.ac.uk (once DNS/firewall/TLS are in place)."
+echo "[deploy] done. Visit http://phylosculptor.srf.gla.ac.uk (once DNS/firewall/TLS are in place)."
 

@@ -1,4 +1,4 @@
-# Production deployment for the Glasgow VM (phylotree.srf.gla.ac.uk / 130.209.52.47).
+# Production deployment for the Glasgow VM (phylosculptor.srf.gla.ac.uk / 130.209.52.47).
 #
 # Runs the pre-built images shipped from the laptop via `docker save`/`docker load`
 # (the image: names below). No build: sections, so the VM never compiles anything - it
@@ -80,7 +80,7 @@ services:
     volumes:
       - django_static:/django_static
       - /var/www/certbot:/var/www/certbot:ro
-      - /etc/ssl/phylobuild:/etc/nginx/ssl:ro # Contains cert information
+      - /etc/ssl/phylosculptor:/etc/nginx/ssl:ro # Contains cert information
       - type: bind
         source: ${NGINX_CONF}
         target: /etc/nginx/conf.d/default.conf
@@ -103,7 +103,7 @@ services:
           # 500M is enough for tree-only jobs but OOM-kills AMRFinder, which needs roughly
           # 1GB per tblastn thread (it is called with --threads 2). 2G leaves ~2G on a 4GB
           # VM for db+web+frontend+OS. If AMR jobs still die with exit 137, either raise
-          # this (needs more VM RAM) or drop AMRFinder to --threads 1 in PhyloBuild.sh.
+          # this (needs more VM RAM) or drop AMRFinder to --threads 1 in PhyloSculptor.sh.
           memory: 2G
 
   mob_suite:

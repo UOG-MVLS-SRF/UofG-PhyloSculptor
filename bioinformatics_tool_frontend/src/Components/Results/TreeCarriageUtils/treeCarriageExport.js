@@ -339,7 +339,7 @@ export const exportTreeCarriage = async ({
 
         downloadBlob(
             svgBlob,
-            "phylobuild_tree_carriage.svg"
+            "phylosculptor_tree_carriage.svg"
         );
 
         return;
@@ -433,7 +433,7 @@ export const exportTreeCarriage = async ({
 
         downloadBlob(
             pngBlob,
-            "phylobuild_tree_carriage.png"
+            "phylosculptor_tree_carriage.png"
         );
 
     } finally {

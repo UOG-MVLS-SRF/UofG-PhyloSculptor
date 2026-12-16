@@ -165,9 +165,9 @@ EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 # Friendly sender name shown to recipients. Note: with Gmail SMTP the underlying address
 # is forced to the authenticated account (EMAIL_HOST_USER), but a display name still makes
-# it read e.g. "PhyloBuild <le.spathis@gmail.com>". A true @gla.ac.uk sender needs the
+# it read e.g. "PhyloSculptor <le.spathis@gmail.com>". A true @gla.ac.uk sender needs the
 # university SMTP relay (set EMAIL_HOST/USER accordingly + DEFAULT_FROM_EMAIL).
-EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "PhyloBuild")
+EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "PhyloSculptor")
 _from_addr = EMAIL_HOST_USER or "no-reply@phylosculptor.srf.gla.ac.uk"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL") or f"{EMAIL_FROM_NAME} <{_from_addr}>"
 

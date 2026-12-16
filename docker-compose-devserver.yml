@@ -58,7 +58,7 @@ services:
     restart: unless-stopped
     volumes:
       - django_static:/django_static
-      - /etc/ssl/phylobuild:/etc/nginx/ssl:ro
+      - /etc/ssl/phylosculptor:/etc/nginx/ssl:ro
       - type: bind
         source: ${NGINX_CONF}
         target: /etc/nginx/conf.d/default.conf

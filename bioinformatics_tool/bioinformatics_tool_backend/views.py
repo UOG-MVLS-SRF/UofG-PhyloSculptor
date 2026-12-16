@@ -465,7 +465,7 @@ def download_results(request, session_id):
         from .email_service import zipfile_preparation
         zip_bytes = zipfile_preparation(output_dir)
         response = HttpResponse(zip_bytes, content_type="application/zip")
-        response["Content-Disposition"] = f'attachment; filename="phylobuild_results_{session_id}.zip"'
+        response["Content-Disposition"] = f'attachment; filename="phylosculptor_results_{session_id}.zip"'
         return response
 
     if PendingExecution.objects.filter(session_id=session_id).exists():

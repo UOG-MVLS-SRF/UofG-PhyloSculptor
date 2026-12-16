@@ -24,7 +24,7 @@ class FaqComponent extends React.Component {
              "content": "You can use loci / genes / regions that are variable between the species/strains that you are interested in making a tree for - it's completely up to you what you use as the “orthologues” for the tree construction. If you use PhyloGenes to generate them, it expects the full set of CDS for a reference strain and uses those to construct the orthologues."
             },
             {
-             "title": "Do I have to use the script / plot output provided in Phylo-Build?",
+             "title": "Do I have to use the script / plot output provided in PhyloSculptor?",
              "content": "No, one of the outputs will be a Newick Format File, which you can extract and generate your own plots of interest with. We've utilised the ggtree package on R, which is very well documented."
             },
             {
@@ -41,7 +41,7 @@ class FaqComponent extends React.Component {
             },
             {
              "title": "What is the carriage heatmap?",
-             "content": "If you provide a set of genes to screen for (e.g. resistance or virulence genes), PhyloBuild shows which strains carry each gene as a coloured ring around the tree. If you also upload genomes of interest, it additionally produces a separate heatmap showing gene carriage for just those selected strains."
+             "content": "If you provide a set of genes to screen for (e.g. resistance or virulence genes), PhyloSculptor shows which strains carry each gene as a coloured ring around the tree. If you also upload genomes of interest, it additionally produces a separate heatmap showing gene carriage for just those selected strains."
             },
             {
              "title": "How do I get my results?",

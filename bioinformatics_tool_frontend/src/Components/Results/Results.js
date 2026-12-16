@@ -361,7 +361,7 @@ class Results extends React.Component {
             const url = window.URL.createObjectURL(response.data);
             const a = document.createElement("a");
             a.href = url;
-            a.download = `phylobuild_results_${id}.zip`;
+            a.download = `phylosculptor_results_${id}.zip`;
             document.body.appendChild(a);
             a.click();
             setTimeout(() => {
